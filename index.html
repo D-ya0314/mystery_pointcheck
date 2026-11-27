@@ -58,6 +58,13 @@
         <ul class="l_header-nav_list">
           <li class="l_header-nav_item">
             <a
+              href="https://liff.line.me/2011066044-9W2pagv5"
+              class="l_header-nav_link"
+              >探偵手帳</a
+            >
+          </li>
+          <li class="l_header-nav_item">
+            <a
               href="https://liff.line.me/2011066044-aC6gMP3A"
               class="l_header-nav_link"
               >TikTok配信過去問1-5</a
@@ -119,15 +126,18 @@
             <p class="m_p" id="nextPoint"></p>
           </div>
         </div>
-        <div class="l_contents">
+        </div>
+        <div class="l_contents" id="rewardSection">
           <div class="l_container-sm">
-            <p class="m_p">解放済み特典</p>
+            <h2 class="m_p" id="rewardHeading">解放済み特典</h2>
+            <p class="m_p" id="rewardPageStatus" role="status"></p>
 
             <div id="unlockedRewards">特典を確認中……</div>
+            <a id="rewardDetailsButton" class="m_btn" href="?view=rewards" hidden>詳細</a>
+            <a id="rewardBackLink" class="m_btn" href="index.html" hidden>戻る</a>
           </div>
         </div>
-        </div>
-        <div class="l_contents">
+        <div class="l_contents" id="historySection">
           <div class="l_container-sm">
             <h2 class="m_p" id="historyHeading">ポイント獲得履歴（最新3件）</h2>
             <p class="m_p" id="historyPreviewNotice" hidden>ローカルプレビュー（サンプルデータ）</p>
@@ -137,8 +147,8 @@
               </p>
               <ul class="point-history-list" id="pointHistoryList" hidden></ul>
             </div>
-            <a class="m_btn point-history-link" id="historyDetailsLink" href="?view=history">詳細</a>
-            <a class="m_btn point-history-link" id="historyBackLink" href="index.html" hidden>戻る</a>
+            <a class="m_btn" id="historyDetailsLink" href="?view=history">詳細</a>
+            <a class="m_btn" id="historyBackLink" href="index.html" hidden>戻る</a>
           </div>
         </div>
       </section>

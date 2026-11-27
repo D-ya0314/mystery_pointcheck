@@ -1,10 +1,10 @@
-function doGet(e) {
+function pointdeskPublicGet_(e) {
   return ContentService
     .createTextOutput("GAS is working!");
 }
 
 
-function doPost(e) {
+function pointdeskPublicPost_(e) {
 
   const data = JSON.parse(e.postData.contents);
 
@@ -123,18 +123,21 @@ function doPost(e) {
   );
 
   // 有効期限の確認
-  if (key !== today) {
+  if (categoryId !== "SPECIAL1" && categoryId !== "SPECIAL2" && categoryId === "SPECIAL3" && categoryId === "SPECIAL4"
+  ) {
 
-  return ContentService
-    .createTextOutput(JSON.stringify({
-      success: false,
-      granted: false,
-      message: "このポイント獲得URLは期限切れです"
-    }))
-    .setMimeType(ContentService.MimeType.JSON);
+    if (key !== today) {
+      
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          success: false,
+          granted: false,
+          message: "このポイント獲得URLは期限切れです"
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
 
-}
-
+    }
+  }
 
   // =====================================
   // ポイント履歴確認
@@ -162,7 +165,7 @@ function doPost(e) {
         "yyyy-MM-dd"
       );
 
-      if (historyDate === today || hisCategoryId === "SPECIAL1"
+      if (historyDate === today || hisCategoryId === "SPECIAL1" || hisCategoryId === "SPECIAL2" || hisCategoryId === "SPECIAL3" || hisCategoryId === "SPECIAL4"
       ) {
 
         alreadyGranted = true;
@@ -502,12 +505,17 @@ function getPointInfo(data) {
       const rewardName = rewardsData[i][2];
       const rewardType = rewardsData[i][3];
       const targetId = rewardsData[i][4];
+      const rewardUrlColumn = rewardsData[0].indexOf("rewardUrl");
+      const rewardUrl = rewardUrlColumn >= 0
+        ? String(rewardsData[i][rewardUrlColumn] || "").trim()
+        : "";
 
 
       // 解放済み
       if (unlockedRewardIds.has(rewardId)) {
 
         let used = false;
+        let unlockedAt = null;
 
         for (let j = 1; j < unlockData.length; j++) {
 
@@ -517,6 +525,11 @@ function getPointInfo(data) {
           ) {
 
             used = unlockData[j][3] === true;
+            const rawDate = unlockData[j][2];
+            const unlockDate = rawDate ? new Date(rawDate) : null;
+            unlockedAt = unlockDate && !isNaN(unlockDate.getTime())
+              ? unlockDate.toISOString()
+              : null;
             break;
 
           }
@@ -529,6 +542,8 @@ function getPointInfo(data) {
           rewardName: rewardName,
           rewardType: rewardType,
           targetId: targetId,
+          rewardUrl: rewardUrl,
+          unlockedAt: unlockedAt,
           used: used
         });
 
